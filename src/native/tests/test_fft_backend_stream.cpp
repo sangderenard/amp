@@ -49,7 +49,7 @@ public:
         if (hop <= 0) {
             hop = 1;
         }
-        handle_ = fft_init_full_v2(
+        handle_ = fft_init_full_v3(
             static_cast<std::size_t>(n_),
             0,
             1,

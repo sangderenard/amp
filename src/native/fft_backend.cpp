@@ -27,7 +27,7 @@ namespace {
 
 constexpr bool kFftInitSupportsStftMode = std::is_invocable_r_v<
     void *,
-    decltype(&fft_init_full_v2),
+    decltype(&fft_init_full_v3),
     std::size_t,
     int,
     int,
@@ -77,7 +77,7 @@ void *fft_init_full_dispatch(
     Args... args) {
     if constexpr (std::is_invocable_r_v<
                       void *,
-                      decltype(&fft_init_full_v2),
+                      decltype(&fft_init_full_v3),
                       std::size_t,
                       int,
                       int,
@@ -91,7 +91,7 @@ void *fft_init_full_dispatch(
                       int,
                       int,
                       Args...>) {
-        return fft_init_full_v2(
+        return fft_init_full_v3(
             n,
             threads,
             lanes,
@@ -107,7 +107,7 @@ void *fft_init_full_dispatch(
             args...);
     } else {
         (void)stft_mode;
-        return fft_init_full_v2(
+        return fft_init_full_v3(
             n,
             threads,
             lanes,
